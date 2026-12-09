@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stopwatch mark, drawn inside the 66dp adaptive-icon safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M54,57m-21,0a21,21 0,1 1,42 0a21,21 0,1 1,-42 0"
+        android:strokeColor="#40FFFFFF" android:strokeWidth="5" android:fillColor="#00000000" />
+    <path android:pathData="M54,36A21,21 0,0 1,73.7 49.7"
+        android:strokeColor="#FFFFFF" android:strokeWidth="5" android:strokeLineCap="round" android:fillColor="#00000000" />
+    <path android:pathData="M54,57V45.5M54,57l7.3,4.8"
+        android:strokeColor="#FFFFFF" android:strokeWidth="4.3" android:strokeLineCap="round" android:fillColor="#00000000" />
+    <path android:pathData="M54,57m-2.8,0a2.8,2.8 0,1 1,5.6 0a2.8,2.8 0,1 1,-5.6 0" android:fillColor="#FFFFFF" />
+    <path android:pathData="M49,30.5h10" android:strokeColor="#FFFFFF" android:strokeWidth="4.3" android:strokeLineCap="round" />
+</vector>

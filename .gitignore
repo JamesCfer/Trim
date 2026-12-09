@@ -1,0 +1,11 @@
+node_modules/
+data/
+downloads/
+.env
+android/.gradle/
+android/**/build/
+android/keystore.properties
+android/*.jks
+android/local.properties
+android-signing/
+*.apk

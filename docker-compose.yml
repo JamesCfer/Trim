@@ -1,0 +1,17 @@
+services:
+  trim:
+    build: .
+    container_name: trim
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      SECURE_COOKIES: "1"
+    volumes:
+      - ./data:/app/data
+      - ./downloads:/app/downloads:ro
+    networks:
+      - npm_default
+
+networks:
+  npm_default:
+    external: true

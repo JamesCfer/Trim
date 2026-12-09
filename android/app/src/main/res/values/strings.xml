@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Trim</string>
+    <string name="offline_title">Can\'t reach Trim</string>
+    <string name="offline_body">Check your connection and try again.</string>
+    <string name="retry">Try again</string>
+    <string name="channel_meals">Meal clock</string>
+    <string name="channel_weigh">Weekly weigh-in</string>
+    <string name="notif_meal_title">Time to eat</string>
+    <string name="notif_meal_body">Your meal clock is up. Snap a photo when you eat.</string>
+    <string name="notif_weigh_title">Weekly weigh-in</string>
+    <string name="notif_weigh_body">Step on the scale and log your weight so your points stay accurate.</string>
+    <string name="choose_photo">Add a meal photo</string>
+</resources>
