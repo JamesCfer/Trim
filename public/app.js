@@ -11,9 +11,12 @@ let editingProfile = false;
 
 if (android) document.documentElement.classList.add('in-app');
 
+const OFFLINE_MESSAGE = "Couldn't reach Trim. Check your connection and try again.";
+
 async function api(path, options = {}) {
-  const res = await fetch(path, {
-    method: options.method || 'GET',
+  const method = options.method || 'GET';
+  const send = () => fetch(path, {
+    method,
     headers: {
       ...(options.body ? { 'Content-Type': 'application/json' } : {}),
       'X-Tz-Offset': String(new Date().getTimezoneOffset()),
@@ -21,6 +24,24 @@ async function api(path, options = {}) {
     body: options.body ? JSON.stringify(options.body) : undefined,
     credentials: 'same-origin',
   });
+  let res;
+  try {
+    res = await send();
+  } catch {
+    // fetch only throws when no response came back at all (signal dropped,
+    // wifi to mobile data switch, app sent to the background). Reads are safe
+    // to repeat, so try those once more; never repeat a save, which might have
+    // reached the server.
+    try {
+      if (method !== 'GET') throw new Error('not retried');
+      await new Promise((r) => setTimeout(r, 1500));
+      res = await send();
+    } catch {
+      const err = new Error(OFFLINE_MESSAGE);
+      err.offline = true;
+      throw err;
+    }
+  }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     const err = new Error(data.error || `Something went wrong (${res.status})`);
@@ -803,7 +824,9 @@ $('meal-form').onsubmit = async (e) => {
     });
     mealLogged(`Logged · ${dash.points.remaining} points left today`);
   } catch (err) {
-    $('meal-error').textContent = err.message;
+    $('meal-error').textContent = err.offline
+      ? "Couldn't reach Trim, so the meal wasn't sent. Your photo and description are still here: check your connection and tap the button again."
+      : err.message;
   } finally {
     $('meal-submit').disabled = false;
     $('loading').classList.add('hidden');
